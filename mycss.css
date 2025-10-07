@@ -1,0 +1,381 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Poppins:wght@400;600;700;800&display=swap');
+
+:root {
+  --main: #14203a;
+  --accent: #007f87;
+  --deep: #003c71;
+  --white: #ffffff;
+  --radius: 12px;
+}
+
+/* Reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 18px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  font-size: 1.2rem;
+  background-color: var(--main);
+  color: var(--white);
+  overflow-x: hidden;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+/* Links */
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: color 0.3s;
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 60px;
+  background-color: var(--deep);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.navbar h1.logo {
+  font-family: "Poppins", sans-serif;
+  font-size: 2.6rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.navbar ul {
+  list-style: none;
+  display: flex;
+  gap: 45px;
+}
+
+.navbar a {
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  font-size: 1.4rem;
+  letter-spacing: 0.5px;
+}
+
+.navbar a:hover {
+  color: var(--accent);
+}
+
+/* Hero Section */
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 90vh;
+  text-align: center;
+  padding: 0 20px;
+  overflow: hidden;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  animation: heroFadeIn 1.2s ease-out forwards;
+}
+
+.hero-img {
+  border-radius: 50%;
+  width: 280px;
+  height: 280px;
+  object-fit: cover;
+  border: 5px solid var(--accent);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+  margin-bottom: 25px;
+  transition: transform 0.3s;
+}
+
+.hero-img:hover {
+  transform: scale(1.05) rotate(2deg);
+}
+
+.hero h1 {
+  font-size: 4rem;
+  font-weight: 800;
+  margin-bottom: 16px;
+  font-family: "Poppins", sans-serif;
+}
+
+.hero h2 {
+  font-size: 2.2rem;
+  color: var(--accent);
+  margin-bottom: 40px;
+  font-family: "Poppins", sans-serif;
+  line-height: 1.6;
+}
+
+.hero .btn {
+  font-size: 1.4rem;
+  padding: 16px 36px;
+  border-radius: var(--radius);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s;
+  background: var(--accent);
+  color: var(--white);
+}
+
+.hero .btn:hover {
+  background: var(--white);
+  color: var(--main);
+  transform: translateY(-3px);
+}
+
+@keyframes heroFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Particle Canvas */
+#particle-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Section Titles */
+h2 {
+  font-family: "Poppins", sans-serif;
+  font-size: 2.8rem;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+/* About Section */
+.about {
+  padding: 120px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 35px;
+}
+
+.about img.profile-pic {
+  border-radius: var(--radius);
+  width: 280px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+.bio {
+  max-width: 750px;
+  line-height: 1.9;
+  font-size: 1.35rem;
+  text-align: left;
+}
+
+/* Skills Section */
+.skills {
+  padding: 120px 20px;
+  text-align: center;
+}
+
+.skills-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 35px;
+  justify-content: center;
+  margin-top: 50px;
+}
+
+.skill-card {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 40px;
+  border-radius: var(--radius);
+  width: 260px;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.skill-card:hover {
+  transform: scale(1.07);
+  box-shadow: 0 10px 25px rgba(255, 255, 255, 0.3);
+}
+
+/* Projects */
+.projects {
+  padding: 140px 20px;
+}
+
+.projects-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 50px;
+  justify-content: center;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.project-card {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: var(--radius);
+  width: 360px;
+  padding: 30px;
+  transition: transform 0.3s, box-shadow 0.3s;
+  cursor: pointer;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.25);
+}
+
+.project-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+.project-card img {
+  width: 100%;
+  border-radius: var(--radius);
+  margin-bottom: 25px;
+  object-fit: cover;
+}
+
+.project-content h3 {
+  font-size: 1.8rem;
+  color: #fff;
+  margin-bottom: 12px;
+}
+
+.project-content p {
+  font-size: 1.25rem;
+  color: #ccc;
+  line-height: 1.8;
+  text-align: justify;
+}
+
+/* Contact */
+.contact {
+  padding: 120px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  max-width: 450px;
+  width: 100%;
+  margin-bottom: 25px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  padding: 16px;
+  border-radius: var(--radius);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: transparent;
+  color: var(--white);
+  font-size: 1.2rem;
+}
+
+.contact-form .btn {
+  cursor: pointer;
+  border: none;
+  background: var(--accent);
+  color: var(--white);
+  padding: 16px;
+  border-radius: var(--radius);
+  font-size: 1.3rem;
+  transition: 0.3s;
+}
+
+.contact-form .btn:hover {
+  background: var(--white);
+  color: var(--main);
+}
+
+.social-links {
+  text-align: center;
+  margin-top: 25px;
+  font-size: 1.25rem;
+}
+
+.social-links a {
+  color: var(--accent);
+  margin: 0 10px;
+  transition: 0.3s;
+}
+
+.social-links a:hover {
+  color: var(--white);
+}
+
+/* Footer */
+footer {
+  padding: 35px;
+  text-align: center;
+  background: var(--deep);
+  font-size: 1.2rem;
+}
+
+/* --- Responsive Typography --- */
+@media (max-width: 1024px) {
+  html {
+    font-size: 16px;
+  }
+  .hero h1 {
+    font-size: 3rem;
+  }
+  .bio {
+    font-size: 1.25rem;
+  }
+}
+
+@media (max-width: 768px) {
+  html {
+    font-size: 15px;
+  }
+  .navbar ul {
+    gap: 20px;
+  }
+  .navbar a {
+    font-size: 1.2rem;
+  }
+  .hero h1 {
+    font-size: 2.6rem;
+  }
+  .hero h2 {
+    font-size: 1.4rem;
+  }
+  .bio {
+    font-size: 1.15rem;
+  }
+}
+
+@media (max-width: 480px) {
+  html {
+    font-size: 14px;
+  }
+  .hero h1 {
+    font-size: 2.3rem;
+  }
+  .hero h2 {
+    font-size: 1.2rem;
+  }
+}
